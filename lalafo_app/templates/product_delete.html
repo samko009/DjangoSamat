@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удалить товар</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #fee2e2, #fef9c3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .delete-container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 420px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #dc2626;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #374151;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            margin: 0 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-delete {
+            background-color: #dc2626;
+        }
+
+        .btn-delete:hover {
+            background-color: #b91c1c;
+        }
+
+        .btn-cancel {
+            background-color: #6b7280;
+        }
+
+        .btn-cancel:hover {
+            background-color: #4b5563;
+        }
+    </style>
+</head>
+<body>
+
+<div class="delete-container">
+    <h1>Удалить товар?</h1>
+    <p>Вы уверены, что хотите удалить <strong>{{ object.product_name }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-delete">Удалить</button>
+        <a href="{% url 'product_list' %}" class="btn btn-cancel">Отмена</a>
+    </form>
+</div>
+
+</body>
+</html>
